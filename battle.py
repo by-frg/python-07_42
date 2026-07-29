@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import ex0
 
 factory_flame: ex0.CreatureFactory = ex0.FlameFactory()
@@ -27,7 +28,7 @@ def test_battle(
     print(creature2.attack())
 
 
-print(f"Testing factory")
+print("Testing factory")
 test_factory(factory_flame)
 
 print("\nTesting factory")

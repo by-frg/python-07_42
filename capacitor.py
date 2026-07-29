@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+import ex1
+
+factory_heal: ex1.CreatureFactory = ex1.HealingCreatureFactory()
+factory_transf: ex1.CreatureFactory = ex1.TransformCreatureFactory()
+
+print("Testing Creature with healing capability")
+print(" base:")
+creature_heal: ex1.Creature = factory_heal.create_base()
+print(creature_heal.describe())
+print(creature_heal.attack())
+print(creature_heal.heal())
+print(" evolved:")
+creature_heal: ex1.Creature = factory_heal.create_evolved()
+print(creature_heal.describe())
+print(creature_heal.attack())
+print(creature_heal.heal())
+
+print("\nTesting Creature with transform capability")
+print(" base:")
+creature_transf: ex1.Creature = factory_transf.create_base()
+print(creature_transf.describe())
+print(creature_transf.attack())
+print(creature_transf.transform())
+print(creature_transf.attack())
+print(creature_transf.revert())
+print(" evolved:")
+creature_transf: ex1.Creature = factory_transf.create_evolved()
+print(creature_transf.describe())
+print(creature_transf.attack())
+print(creature_transf.transform())
+print(creature_transf.attack())
+print(creature_transf.revert())
