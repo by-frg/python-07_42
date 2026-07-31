@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-
+#FAZER O IMPORT EX0 -- e apagar o que e copiado de ex0
 
 class Creature(ABC):
     def __init__(self) -> None:
