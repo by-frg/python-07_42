@@ -1,58 +1,5 @@
 from abc import ABC, abstractmethod
-#FAZER O IMPORT EX0 -- e apagar o que e copiado de ex0
-
-class Creature(ABC):
-    def __init__(self) -> None:
-        super().__init__()
-        self.name: str = ""
-        self.type: str = ""
-
-    @abstractmethod
-    def attack(self) -> str:
-        pass
-
-    def describe(self) -> str:
-        return (f"{self.name} is a {self.type} Creature")
-
-
-class Flameling(Creature):
-    def __init__(self) -> None:
-        super().__init__()
-        self.name = "Flameling"
-        self.type = "Fire"
-
-    def attack(self) -> str:
-        return (f"{self.name} uses Ember!")
-
-
-class Pyrodon(Creature):
-    def __init__(self) -> None:
-        super().__init__()
-        self.name = "Pyrodon"
-        self.type = "Fire/Flying"
-
-    def attack(self) -> str:
-        return (f"{self.name} uses Flamethrower!")
-
-
-class Aquabub(Creature):
-    def __init__(self) -> None:
-        super().__init__()
-        self.name = "Aquabub"
-        self.type = "Water"
-
-    def attack(self) -> str:
-        return (f"{self.name} uses Water Gun!")
-
-
-class Torragon(Creature):
-    def __init__(self) -> None:
-        super().__init__()
-        self.name = "Torragon"
-        self.type = "Water"
-
-    def attack(self) -> str:
-        return (f"{self.name} uses Hydro Pump!")
+from ex0 import Creature
 
 
 class HealCapability(ABC):

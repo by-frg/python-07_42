@@ -1,40 +1,5 @@
-from abc import ABC, abstractmethod
 from . import creature
-
-
-class CreatureFactory(ABC):
-    def __init__(self) -> None:
-        super().__init__()
-
-    @abstractmethod
-    def create_base(self) -> creature.Creature:
-        pass
-
-    @abstractmethod
-    def create_evolved(self) -> creature.Creature:
-        pass
-
-
-class FlameFactory(CreatureFactory):
-    def __init__(self) -> None:
-        super().__init__()
-
-    def create_base(self) -> creature.Flameling:
-        return creature.Flameling()
-
-    def create_evolved(self) -> creature.Pyrodon:
-        return creature.Pyrodon()
-
-
-class AquaFactory(CreatureFactory):
-    def __init__(self) -> None:
-        super().__init__()
-
-    def create_base(self) -> creature.Aquabub:
-        return creature.Aquabub()
-
-    def create_evolved(self) -> creature.Torragon:
-        return creature.Torragon()
+from ex0 import CreatureFactory
 
 
 class HealingCreatureFactory(CreatureFactory):

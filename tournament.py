@@ -1,26 +1,29 @@
 #!/usr/bin/env python3
 import ex2
 import ex1
-#FAZER O IMPORT EX0
+import ex0
 
-#Factories
-fire_fac = ex1.FlameFactory()
+# Factories
+fire_fac = ex0.FlameFactory()
 heal_fac = ex1.HealingCreatureFactory()
-aqua_fac = ex1.AquaFactory()
+aqua_fac = ex0.AquaFactory()
 transf_fac = ex1.TransformCreatureFactory()
 
-#Strategies
+# Strategies
 norm_stg = ex2.NormalStrategy()
 def_stg = ex2.DefensiveStrategy()
 agg_stg = ex2.AggressiveStrategy()
 
-#CREATURES
+# CREATURES
 flameling = fire_fac.create_base()
 sproutling = heal_fac.create_base()
 aquabub = aqua_fac.create_base()
 shiftling = transf_fac.create_base()
 
-def battle(opponents: list[tuple[ex1.CreatureFactory, ex2.BattleStrategy]]) -> None:
+
+def battle(
+            opponents: list[tuple[ex0.Creature, ex2.BattleStrategy]]
+          ) -> None:
     opon = [op[0] for op in opponents]
     stra = [op[1] for op in opponents]
     if len(opon) < 2:
@@ -53,7 +56,8 @@ def battle(opponents: list[tuple[ex1.CreatureFactory, ex2.BattleStrategy]]) -> N
                     except Exception as e:
                         print(f"Battle error, aborting tournament: {e}")
 
-#TOURNAMENTS
+
+# TOURNAMENTS
 print("Tournament 0 (basic)")
 print(" [ (Flameling+Normal), (Healing+Defensive) ]")
 print("*** Tournament ***")
