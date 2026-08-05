@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 import ex0
 
-factory_flame: ex0.CreatureFactory = ex0.FlameFactory()
-factory_aqua: ex0.CreatureFactory = ex0.AquaFactory()
+factory_flame = ex0.FlameFactory()
+factory_aqua = ex0.AquaFactory()
 
 
 def test_factory(factory: ex0.CreatureFactory) -> None:
-    base: ex0.Creature = factory.create_base()
-    evolved: ex0.Creature = factory.create_evolved()
+    base = factory.create_base()
+    evolved = factory.create_evolved()
     print(base.describe())
     print(base.attack())
     print(evolved.describe())
@@ -18,8 +18,8 @@ def test_battle(
                 factory1: ex0.CreatureFactory,
                 factory2: ex0.CreatureFactory
                ) -> None:
-    creature1: ex0.Creature = factory1.create_base()
-    creature2: ex0.Creature = factory2.create_base()
+    creature1 = factory1.create_base()
+    creature2 = factory2.create_base()
     print(creature1.describe())
     print(" vs.")
     print(creature2.describe())

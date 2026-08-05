@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from ex0 import Creature
+import ex0.creature
 
 
 class HealCapability(ABC):
@@ -25,7 +25,7 @@ class TransformCapability(ABC):
         pass
 
 
-class Sproutling(Creature, HealCapability):
+class Sproutling(ex0.creature.Creature, HealCapability):
     def __init__(self) -> None:
         super().__init__()
         self.name = "Sproutling"
@@ -38,7 +38,7 @@ class Sproutling(Creature, HealCapability):
         return (f"{self.name} heals itself for a small amount")
 
 
-class Bloomelle(Creature, HealCapability):
+class Bloomelle(ex0.creature.Creature, HealCapability):
     def __init__(self) -> None:
         super().__init__()
         self.name = "Bloomelle"
@@ -51,7 +51,7 @@ class Bloomelle(Creature, HealCapability):
         return (f"{self.name} heals itself for a large amount")
 
 
-class Shiftling(Creature, TransformCapability):
+class Shiftling(ex0.creature.Creature, TransformCapability):
     def __init__(self) -> None:
         super().__init__()
         self.name = "Shiftling"
@@ -71,7 +71,7 @@ class Shiftling(Creature, TransformCapability):
         return (f"{self.name} returns to normal")
 
 
-class Morphagon(Creature, TransformCapability):
+class Morphagon(ex0.creature.Creature, TransformCapability):
     def __init__(self) -> None:
         super().__init__()
         self.name = "Morphagon"

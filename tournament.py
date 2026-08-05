@@ -15,16 +15,16 @@ def_stg = ex2.DefensiveStrategy()
 agg_stg = ex2.AggressiveStrategy()
 
 # CREATURES
-flameling = fire_fac.create_base()
-sproutling = heal_fac.create_base()
-aquabub = aqua_fac.create_base()
-shiftling = transf_fac.create_base()
+# flameling = fire_fac.create_base()
+# sproutling = heal_fac.create_base()
+# aquabub = aqua_fac.create_base()
+# shiftling = transf_fac.create_base()
 
 
 def battle(
-            opponents: list[tuple[ex0.Creature, ex2.BattleStrategy]]
+            opponents: list[tuple[ex0.CreatureFactory, ex2.BattleStrategy]]
           ) -> None:
-    opon = [op[0] for op in opponents]
+    opon = [op[0].create_base() for op in opponents]
     stra = [op[1] for op in opponents]
     if len(opon) < 2:
         print("Opponents need to be more than 1!")
@@ -62,16 +62,16 @@ print("Tournament 0 (basic)")
 print(" [ (Flameling+Normal), (Healing+Defensive) ]")
 print("*** Tournament ***")
 print("2 opponents involved\n")
-battle([(flameling, norm_stg), (sproutling, def_stg)])
+battle([(fire_fac, norm_stg), (heal_fac, def_stg)])
 
 print("\n*** Tournament 1 (error) ***")
 print(" [ (Flameling+Aggressive), (Healing+Defensive) ]")
 print("*** Tournament ***")
 print("2 opponents involved\n")
-battle([(flameling, agg_stg), (sproutling, def_stg)])
+battle([(fire_fac, agg_stg), (heal_fac, def_stg)])
 
 print("\n*** Tournament 2 (multiple) ***")
 print(" [ (Aquabub+Normal), (Healing+Defensive), (Transform+Aggressive) ]")
 print("*** Tournament ***")
 print("3 opponents involved\n")
-battle([(aquabub, norm_stg), (sproutling, def_stg), (shiftling, agg_stg)])
+battle([(aqua_fac, norm_stg), (heal_fac, def_stg), (transf_fac, agg_stg)])

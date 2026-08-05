@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
-import ex1
-import ex0
+import ex1.creature
+import ex0.creature
 
 
 class BattleStrategy(ABC):
@@ -8,11 +8,11 @@ class BattleStrategy(ABC):
         super().__init__()
 
     @abstractmethod
-    def act(self, creature: ex0.Creature) -> None:
+    def act(self, persona: ex0.creature.Creature) -> None:
         pass
 
     @abstractmethod
-    def is_valid(self, creature: ex0.Creature) -> bool:
+    def is_valid(self, persona: ex0.creature.Creature) -> bool:
         pass
 
 
@@ -20,31 +20,31 @@ class NormalStrategy(BattleStrategy):
     def __init__(self) -> None:
         super().__init__()
 
-    def is_valid(self, creature: ex0.Creature) -> bool:
+    def is_valid(self, persona: ex0.creature.Creature) -> bool:
         return True
 
-    def act(self, creature: ex0.Creature) -> None:
-        print(creature.attack())
+    def act(self, persona: ex0.creature.Creature) -> None:
+        print(persona.attack())
 
 
 class AggressiveStrategy(BattleStrategy):
     def __init__(self) -> None:
         super().__init__()
 
-    def is_valid(self, creature: ex0.Creature) -> bool:
-        if isinstance(creature, ex1.TransformCapability):
+    def is_valid(self, persona: ex0.creature.Creature) -> bool:
+        if isinstance(persona, ex1.creature.TransformCapability):
             return True
         else:
             return False
 
-    def act(self, creature: ex0.Creature) -> None:
-        if isinstance(creature, ex1.TransformCapability):
-            print(creature.transform())
-            print(creature.attack())
-            print(creature.revert())
+    def act(self, persona: ex0.creature.Creature) -> None:
+        if isinstance(persona, ex1.creature.TransformCapability):
+            print(persona.transform())
+            print(persona.attack())
+            print(persona.revert())
         else:
             raise Exception(
-                            f"Invalid Creature '{creature.name}'"
+                            f"Invalid Creature '{persona.name}'"
                             "for this aggressive strategy"
                             )
 
@@ -53,18 +53,18 @@ class DefensiveStrategy(BattleStrategy):
     def __init__(self) -> None:
         super().__init__()
 
-    def is_valid(self, creature: ex0.Creature) -> bool:
-        if isinstance(creature, ex1.HealCapability):
+    def is_valid(self, persona: ex0.creature.Creature) -> bool:
+        if isinstance(persona, ex1.creature.HealCapability):
             return True
         else:
             return False
 
-    def act(self, creature: ex0.Creature) -> None:
-        if isinstance(creature, ex1.HealCapability):
-            print(creature.attack())
-            print(creature.heal())
+    def act(self, persona: ex0.creature.Creature) -> None:
+        if isinstance(persona, ex1.creature.HealCapability):
+            print(persona.attack())
+            print(persona.heal())
         else:
             raise Exception(
-                            f"Invalid Creature '{creature.name}'"
+                            f"Invalid Creature '{persona.name}'"
                             "for this defensive strategy"
                            )
