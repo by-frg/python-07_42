@@ -14,12 +14,6 @@ norm_stg = ex2.NormalStrategy()
 def_stg = ex2.DefensiveStrategy()
 agg_stg = ex2.AggressiveStrategy()
 
-# CREATURES
-# flameling = fire_fac.create_base()
-# sproutling = heal_fac.create_base()
-# aquabub = aqua_fac.create_base()
-# shiftling = transf_fac.create_base()
-
 
 def battle(
             opponents: list[tuple[ex0.CreatureFactory, ex2.BattleStrategy]]

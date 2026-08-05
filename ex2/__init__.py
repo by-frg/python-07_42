@@ -1,10 +1,13 @@
-from .battleStrategies import NormalStrategy
-from .battleStrategies import AggressiveStrategy, DefensiveStrategy
-from .battleStrategies import BattleStrategy
+from .battleStrategies import (
+                                NormalStrategy,
+                                AggressiveStrategy,
+                                DefensiveStrategy,
+                                BattleStrategy,
+                              )
 
 __all__ = [
             "NormalStrategy",
             "AggressiveStrategy",
             "DefensiveStrategy",
-            "BattleStrategy"
+            "BattleStrategy",
           ]
